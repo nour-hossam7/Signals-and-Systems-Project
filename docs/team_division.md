@@ -2,12 +2,6 @@
 
 ## Signals and Systems - Python Coding Project
 
-**University:** Egyptian Chinese University (ECU)  
-**Course:** Signals and Systems  
-**Instructor:** Dr. Mahmoud Ahmed Shawky Ahmed  
-**Project Topics:** 2, 3, 4, and 5  
-**Team Size:** 5 Members
-
 ---
 
 # 1. General Team Responsibilities
