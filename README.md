@@ -36,12 +36,10 @@ Signals-and-Systems-Project/
 ├── docs/
 │   ├── project_requirements.md
 │   ├── team_division.md
-│   └── formulas_reference.md
+│
 ├── README.md
-├── CONTRIBUTING.md
 ├── requirements.txt
 ├── .gitignore
-└── .editorconfig
 ```
 
 ## Installation
