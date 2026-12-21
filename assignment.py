@@ -9,6 +9,7 @@ Person 1 Responsibilities:
 3. NumPy Verification
 """
 import cmath
+from math import ceil
 # ============================================================
 # QUESTION 1 - PART A: FULL DISCRETE CONVOLUTION
 # ============================================================
@@ -129,6 +130,56 @@ def magnitude_phase(z):
     phase = cmath.phase(z) * 180 / cmath.pi
 
     return magnitude, phase
+
+# ============================================================
+# QUESTION 3 - DAC AND ADC
+# ============================================================
+
+# Convert a binary input into its analog output voltage.
+def dac_output(bits, K):
+    """
+    Convert a binary string to decimal and multiply by DAC step size.
+    """
+    decimal_value = int(bits, 2)
+    return decimal_value * K
+
+
+# Calculate the DAC step size from a known binary input and output.
+def dac_step_from_reading(bits, output):
+    """
+    Calculate the DAC step size using a known output voltage.
+    """
+    decimal_value = int(bits, 2)
+
+    if decimal_value == 0:
+        raise ValueError("Binary input must not represent zero.")
+
+    return output / decimal_value
+
+
+# Calculate the maximum output voltage of an N-bit DAC.
+def full_scale(N, K):
+    """
+    Calculate the full-scale output voltage of an N-bit DAC.
+    """
+    return K * (2**N - 1)
+
+
+# Simulate a digital-ramp ADC conversion.
+def ramp_adc(VA, step, clock_hz):
+    """
+    Convert an analog voltage to a 10-bit digital value
+    and calculate the conversion time.
+    """
+    if step <= 0 or clock_hz <= 0:
+        raise ValueError("Step size and clock frequency must be positive.")
+
+    steps = ceil(VA / step)
+    binary_output = format(steps, "010b")
+    conversion_time = steps / clock_hz
+
+    return binary_output, conversion_time
+
 
 if __name__ == "__main__":
 
