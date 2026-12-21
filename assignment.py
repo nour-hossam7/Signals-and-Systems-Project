@@ -8,7 +8,7 @@ Person 1 Responsibilities:
 2. Valid Cross-Correlation
 3. NumPy Verification
 """
-
+import cmath
 # ============================================================
 # QUESTION 1 - PART A: FULL DISCRETE CONVOLUTION
 # ============================================================
@@ -101,6 +101,35 @@ def cross_corr_valid(x, w):
 # QUESTION 1 - PART C: TESTING AND NUMPY VERIFICATION
 # ============================================================
 
+# ============================================================
+# QUESTION 2 - FOURIER TRANSFORM
+# ============================================================
+
+# Calculate the Discrete-Time Fourier Transform of a finite signal.
+def dtft(x, omega):
+    """
+    Calculate the DTFT of a discrete-time signal
+    at a specified angular frequency.
+    """
+    if len(x) == 0:
+        raise ValueError("Input signal must not be empty.")
+
+    result = 0j
+    for n in range(len(x)):
+        result += x[n] * cmath.exp(-1j * omega * n)
+    return result
+
+# Calculate the magnitude and phase of a complex number.
+def magnitude_phase(z):
+    """
+    Return the magnitude and phase in degrees.
+    """
+
+    magnitude = abs(z)
+    phase = cmath.phase(z) * 180 / cmath.pi
+
+    return magnitude, phase
+
 if __name__ == "__main__":
 
     import numpy as np
@@ -191,4 +220,103 @@ if __name__ == "__main__":
 
     print("\n" + "=" * 55)
     print("ALL QUESTION 1 TESTS PASSED SUCCESSFULLY!")
+    print("=" * 55)
+    
+    # ========================================================
+    # QUESTION 2 - TESTING
+    # ========================================================
+
+    print("\n" + "=" * 55)
+    print("QUESTION 2 - DTFT AND FOURIER PROPERTIES")
+    print("=" * 55)
+
+    # --------------------------------------------------------
+    # Test 1: DTFT at Three Frequencies
+    # --------------------------------------------------------
+
+    x = [1, 2, 1]
+
+    frequencies = [0, cmath.pi / 2, cmath.pi]
+
+    print("\nTest 1: DTFT Calculations")
+
+    for omega in frequencies:
+        result = dtft(x, omega)
+        magnitude, phase = magnitude_phase(result)
+
+        print("\nOmega:", omega)
+        print("DTFT:", result)
+        print("Magnitude:", magnitude)
+        print("Phase:", phase, "degrees")
+
+    assert abs(dtft(x, 0) - 4) < 1e-9
+    assert abs(dtft(x, cmath.pi / 2) - (-2j)) < 1e-9
+    assert abs(dtft(x, cmath.pi)) < 1e-9
+
+    print("\nDTFT Calculations: PASSED")
+
+    # --------------------------------------------------------
+    # Test 2: Magnitude and Phase
+    # --------------------------------------------------------
+
+    print("\nTest 2: Magnitude and Phase")
+
+    z = -2j
+
+    magnitude, phase = magnitude_phase(z)
+
+    print("Input:", z)
+    print("Magnitude:", magnitude)
+    print("Phase:", phase)
+
+    assert abs(magnitude - 2) < 1e-9
+    assert abs(phase - (-90)) < 1e-9
+
+    print("Magnitude and Phase Test: PASSED")
+
+    # --------------------------------------------------------
+    # Test 3: Convolution Fourier Property
+    # --------------------------------------------------------
+
+    print("\nTest 3: Convolution Fourier Property")
+
+    x = [1, 2, 3]
+    h = [1, 2]
+
+    # Reuse the convolution function from Question 1.
+    y = conv_full(x, h)
+
+    print("Input x:", x)
+    print("Input h:", h)
+    print("Convolution y:", y)
+
+    # Verify output length.
+    assert len(y) == len(x) + len(h) - 1
+
+    print("Output Length Verification: PASSED")
+
+    # Verify the sum property.
+    assert sum(y) == sum(x) * sum(h)
+
+    print("Sum Property Verification: PASSED")
+
+    # Verify the Fourier convolution property.
+    omega = cmath.pi / 2
+
+    left_side = dtft(y, omega)
+    right_side = dtft(x, omega) * dtft(h, omega)
+
+    print("DTFT of Convolution:", left_side)
+    print("Product of DTFTs:", right_side)
+
+    assert abs(left_side - right_side) < 1e-9
+
+    print("Fourier Convolution Property: PASSED")
+
+    # --------------------------------------------------------
+    # Final Result
+    # --------------------------------------------------------
+
+    print("\n" + "=" * 55)
+    print("ALL QUESTION 2 TESTS PASSED SUCCESSFULLY!")
     print("=" * 55)

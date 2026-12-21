@@ -7,7 +7,7 @@ Person 1: Convolution and Cross-Correlation
 import unittest
 import numpy as np
 
-from assignment import conv_full, cross_corr_valid
+from assignment import conv_full, cross_corr_valid, dtft, magnitude_phase
 
 
 class TestConvolution(unittest.TestCase):
@@ -83,6 +83,76 @@ class TestCrossCorrelation(unittest.TestCase):
     def test_kernel_longer_than_input(self):
         with self.assertRaises(ValueError):
             cross_corr_valid([1, 2], [1, 2, 3])
+
+# ============================================================
+# QUESTION 2 - DTFT TESTS
+# ============================================================
+
+class TestDTFT(unittest.TestCase):
+
+    def test_dtft_at_zero(self):
+        self.assertAlmostEqual(dtft([1, 2, 1], 0), 4)
+
+    def test_dtft_at_pi_over_two(self):
+        result = dtft([1, 2, 1], np.pi / 2)
+
+        self.assertAlmostEqual(result.real, 0, places=9)
+        self.assertAlmostEqual(result.imag, -2, places=9)
+
+    def test_dtft_at_pi(self):
+        result = dtft([1, 2, 1], np.pi)
+
+        self.assertAlmostEqual(result.real, 0, places=9)
+        self.assertAlmostEqual(result.imag, 0, places=9)
+    def test_dtft_with_empty_input(self):
+        with self.assertRaises(ValueError):
+            dtft([], 0)
+            
+class TestMagnitudePhase(unittest.TestCase):
+
+    def test_magnitude_and_phase(self):
+        magnitude, phase = magnitude_phase(-2j)
+
+        self.assertAlmostEqual(magnitude, 2)
+        self.assertAlmostEqual(phase, -90)
+
+    def test_positive_real_number(self):
+        magnitude, phase = magnitude_phase(4)
+
+        self.assertAlmostEqual(magnitude, 4)
+        self.assertAlmostEqual(phase, 0)
+
+
+class TestConvolutionFourierProperty(unittest.TestCase):
+
+    def test_convolution_output_length(self):
+        x = [1, 2, 3]
+        h = [1, 2]
+
+        y = conv_full(x, h)
+
+        self.assertEqual(len(y), len(x) + len(h) - 1)
+
+    def test_convolution_sum_property(self):
+        x = [1, 2, 3]
+        h = [1, 2]
+
+        y = conv_full(x, h)
+
+        self.assertEqual(sum(y), sum(x) * sum(h))
+
+    def test_fourier_convolution_property(self):
+        x = [1, 2, 3]
+        h = [1, 2]
+
+        y = conv_full(x, h)
+
+        omega = np.pi / 2
+
+        left_side = dtft(y, omega)
+        right_side = dtft(x, omega) * dtft(h, omega)
+
+        self.assertLess(abs(left_side - right_side), 1e-9)
 
 
 if __name__ == "__main__":
