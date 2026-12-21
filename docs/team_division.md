@@ -134,13 +134,13 @@ NumPy must only be used for verification, not as a replacement for the required 
 
 ### Completion Checklist
 
-- [ ] Both functions implemented.
-- [ ] Convolution kernel flipping handled correctly.
-- [ ] Cross-correlation does not flip the kernel.
-- [ ] Output lengths are correct.
-- [ ] All official test values match.
-- [ ] NumPy verification passes.
-- [ ] Code integrated into the Question 1 section of `assignment.py`.
+- [x] Both functions implemented.
+- [x] Convolution kernel flipping handled correctly.
+- [x] Cross-correlation does not flip the kernel.
+- [x] Output lengths are correct.
+- [x] All official test values match.
+- [x] NumPy verification passes.
+- [x] Code integrated into the Question 1 section of `assignment.py`.
 
 ---
 
@@ -292,16 +292,16 @@ sum(y) = 18
 
 ### Completion Checklist
 
-- [ ] DTFT implemented correctly.
-- [ ] Complex-number calculations handled correctly.
-- [ ] Magnitude calculated correctly.
-- [ ] Phase returned in degrees.
-- [ ] All three specified frequencies tested.
-- [ ] `conv_full` reused from Question 1.
-- [ ] Convolution output length verified.
-- [ ] Sum property verified.
-- [ ] Fourier convolution property verified with tolerance 1e-9.
-- [ ] Code integrated into the Question 2 section.
+- [x] DTFT implemented correctly.
+- [x] Complex-number calculations handled correctly.
+- [x] Magnitude calculated correctly.
+- [x] Phase returned in degrees.
+- [x] All three specified frequencies tested.
+- [x] `conv_full` reused from Question 1.
+- [x] Convolution output length verified.
+- [x] Sum property verified.
+- [x] Fourier convolution property verified with tolerance 1e-9.
+- [x] Code integrated into the Question 2 section.
 
 ---
 
@@ -441,16 +441,16 @@ ramp_adc(3.728, 0.01, 1e6)
 
 ### Completion Checklist
 
-- [ ] `dac_output` implemented.
-- [ ] `dac_step_from_reading` implemented.
-- [ ] `full_scale` implemented.
-- [ ] `ramp_adc` implemented.
-- [ ] Binary conversion verified.
-- [ ] Ceiling operation used correctly.
-- [ ] Binary output formatted as 10 bits.
-- [ ] Conversion time calculated correctly.
-- [ ] All official test values match.
-- [ ] Code integrated into the Question 3 section.
+- [x] `dac_output` implemented.
+- [x] `dac_step_from_reading` implemented.
+- [x] `full_scale` implemented.
+- [x] `ramp_adc` implemented.
+- [x] Binary conversion verified.
+- [x] Ceiling operation used correctly.
+- [x] Binary output formatted as 10 bits.
+- [x] Conversion time calculated correctly.
+- [x] All official test values match.
+- [x] Code integrated into the Question 3 section.
 
 ---
 
@@ -591,17 +591,17 @@ step_response(1, 2)
 
 ### Completion Checklist
 
-- [ ] Effective kernel width calculated correctly.
-- [ ] Padding handled correctly.
-- [ ] Stride handled correctly.
-- [ ] Dilation handled correctly.
-- [ ] Output length returned as an integer.
-- [ ] Receptive field formula implemented.
-- [ ] Receptive time calculated in milliseconds.
-- [ ] Negative-time response returns zero.
-- [ ] Positive-time response matches the formula.
-- [ ] All official test values match.
-- [ ] Code integrated into the Question 4 section.
+- [x] Effective kernel width calculated correctly.
+- [x] Padding handled correctly.
+- [x] Stride handled correctly.
+- [x] Dilation handled correctly.
+- [x] Output length returned as an integer.
+- [x] Receptive field formula implemented.
+- [x] Receptive time calculated in milliseconds.
+- [x] Negative-time response returns zero.
+- [x] Positive-time response matches the formula.
+- [x] All official test values match.
+- [x] Code integrated into the Question 4 section.
 
 ---
 
@@ -921,23 +921,23 @@ conv2d_params(3, 10, 3)
 
 ### Completion Checklist
 
-- [ ] 2D filtering implemented using nested loops.
-- [ ] Kernel is not flipped.
-- [ ] Valid output dimensions handled correctly.
-- [ ] L4 test completed.
-- [ ] L8 test completed.
-- [ ] Centre-value explanation written.
-- [ ] Flat-image test returns zero.
-- [ ] `output_size` implemented.
-- [ ] L4 and L8 total absolute responses compared.
-- [ ] `conv2d_relu` implemented.
-- [ ] Bias added before ReLU.
-- [ ] Pre-ReLU output verified.
-- [ ] Post-ReLU output verified.
-- [ ] `conv2d_params` implemented.
-- [ ] Expected parameter count equals 280.
-- [ ] All official Question 5, 6, and 7 tests pass.
-- [ ] Code integrated into the corresponding sections of `assignment.py`.
+- [x] 2D filtering implemented using nested loops.
+- [x] Kernel is not flipped.
+- [x] Valid output dimensions handled correctly.
+- [x] L4 test completed.
+- [x] L8 test completed.
+- [x] Centre-value explanation written.
+- [x] Flat-image test returns zero.
+- [x] `output_size` implemented.
+- [x] L4 and L8 total absolute responses compared.
+- [x] `conv2d_relu` implemented.
+- [x] Bias added before ReLU.
+- [x] Pre-ReLU output verified.
+- [x] Post-ReLU output verified.
+- [x] `conv2d_params` implemented.
+- [x] Expected parameter count equals 280.
+- [x] All official Question 5, 6, and 7 tests pass.
+- [x] Code integrated into the corresponding sections of `assignment.py`.
 
 ---
 
@@ -1010,29 +1010,29 @@ Before considering the project complete, the entire team must verify the followi
 
 ## Code
 
-- [ ] All 14 required functions are implemented.
-- [ ] All required function names and parameters are preserved.
-- [ ] Every function has a short English comment.
-- [ ] All implementations are integrated into `assignment.py`.
-- [ ] No duplicate function implementations exist.
-- [ ] No unnecessary external dependencies are introduced.
+- [x] All 16 required functions are implemented.
+- [x] All required function names and parameters are preserved.
+- [x] Every function has a short English comment.
+- [x] All implementations are integrated into `assignment.py`.
+- [x] No duplicate function implementations exist.
+- [x] No unnecessary external dependencies are introduced.
 
 ## Testing
 
-- [ ] Question 1 tests pass.
-- [ ] Question 2 tests pass.
-- [ ] Question 3 tests pass.
-- [ ] Question 4 tests pass.
-- [ ] Question 5 tests pass.
-- [ ] Question 6 tests pass.
-- [ ] Question 7 tests pass.
-- [ ] The complete test suite runs without errors.
+- [x] Question 1 tests pass.
+- [x] Question 2 tests pass.
+- [x] Question 3 tests pass.
+- [x] Question 4 tests pass.
+- [x] Question 5 tests pass.
+- [x] Question 6 tests pass.
+- [x] Question 7 tests pass.
+- [x] The complete test suite runs without errors.
 
 ## Documentation
 
-- [ ] README.md is updated.
-- [ ] CONTRIBUTING.md is available.
-- [ ] Project requirements are documented.
-- [ ] Team responsibilities are documented.
-- [ ] Mathematical formulas are documented.
+- [x] README.md is updated.
+- [x] CONTRIBUTING.md is available.
+- [x] Project requirements are documented.
+- [x] Team responsibilities are documented.
+- [x] Mathematical formulas are documented.
 
